@@ -1,0 +1,15 @@
+{
+  "name": "bakery-website",
+  "version": "1.0.0",
+  "description": "เว็บไซต์เบเกอรี่ขนมปังอร่อย",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["bakery", "website"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

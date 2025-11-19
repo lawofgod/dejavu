@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เบเกอรี่ขนมปังอร่อย</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🥖 เบเกอรี่ขนมปังอร่อย</h1>
+            <nav>
+                <a href="#products">สินค้า</a>
+                <a href="#about">เกี่ยวกับเรา</a>
+                <a href="#contact">ติดต่อ</a>
+                <button id="admin-btn" class="upload-btn" style="display: none;">👤 Admin</button>
+                <button id="login-btn" class="upload-btn">🔐 เข้าสู่ระบบ</button>
+                <button id="cart-btn" class="cart-btn">
+                    🛒 ตะกร้า (<span id="cart-count">0</span>)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>ขนมปังสดใหม่ทุกวัน</h2>
+            <p>อบด้วยความใส่ใจ ส่งตรงถึงมือคุณ</p>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <div class="container">
+            <h2>สินค้าของเรา</h2>
+            <div class="product-grid" id="product-grid"></div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>เกี่ยวกับเรา</h2>
+            <p>เราคือเบเกอรี่ที่มุ่งมั่นในการผลิตขนมปังคุณภาพสูง ด้วยวัตถุดิบชั้นดี และสูตรลับที่สืบทอดมาหลายชั่วอายุคน</p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>ติดต่อเรา</h2>
+            <p>📞 โทร: 02-XXX-XXXX</p>
+            <p>📧 อีเมล: info@bakery.com</p>
+            <p>📍 ที่อยู่: 123 ถนนขนมปัง กรุงเทพฯ</p>
+        </div>
+    </section>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>ตะกร้าสินค้า</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                <h3>ยอดรวม: <span id="total-price">0</span> บาท</h3>
+                <button class="checkout-btn">สั่งซื้อ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close-login">&times;</span>
+            <h2>เข้าสู่ระบบ Admin</h2>
+            <div style="padding: 20px 0;">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">ชื่อผู้ใช้:</label>
+                    <input type="text" id="admin-username" placeholder="admin" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">รหัสผ่าน:</label>
+                    <input type="password" id="admin-password" placeholder="••••••" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                </div>
+                <button id="login-submit-btn" class="save-btn" style="width: 100%;">เข้าสู่ระบบ</button>
+                <p style="margin-top: 15px; font-size: 0.9rem; color: #666; text-align: center;">
+                    ค่าเริ่มต้น: admin / admin123
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-admin">&times;</span>
+            <h2>จัดการเว็บไซต์ (Admin)</h2>
+            <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: #4CAF50; font-weight: bold;">✓ เข้าสู่ระบบแล้ว</span>
+                <button id="logout-btn" style="background: #f44336; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">ออกจากระบบ</button>
+            </div>
+            <button id="upload-btn" class="upload-button" style="width: 100%; margin-bottom: 10px;">📤 อัพโหลดรูปภาพ</button>
+        </div>
+    </div>
+
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-upload">&times;</span>
+            <h2>อัพโหลดรูปภาพ</h2>
+            <div class="upload-section">
+                <div class="upload-preview">
+                    <img id="preview-image" src="" alt="ตัวอย่างรูป" style="display: none;">
+                    <p id="preview-text">เลือกรูปภาพเพื่อดูตัวอย่าง</p>
+                </div>
+                <div class="upload-controls">
+                    <label class="upload-label">
+                        <input type="file" id="file-input" accept="image/*" style="display: none;">
+                        <span class="upload-button">📁 เลือกไฟล์จากคอมพิวเตอร์</span>
+                    </label>
+                    <div class="upload-options">
+                        <label>
+                            <input type="radio" name="upload-type" value="hero" checked>
+                            รูปหัวเว็บ (Hero)
+                        </label>
+                        <label>
+                            <input type="radio" name="upload-type" value="product">
+                            รูปสินค้า
+                        </label>
+                    </div>
+                    <div id="product-select" style="display: none;">
+                        <label>เลือกสินค้า:</label>
+                        <select id="product-dropdown"></select>
+                    </div>
+                    <button class="save-btn" id="save-image-btn" disabled>💾 บันทึกรูปภาพ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 เบเกอรี่ขนมปังอร่อย - สงวนลิขสิทธิ์</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
